@@ -12,10 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tooling maintenance: the tsdown and Vitest configurations are now inlined in `vite.config.ts`, and `tsdown.config.ts` / `vitest.config.ts` are gone. Each build format now declares its platform — `es: { platform: "neutral" }`, `cjs: { platform: "node" }` and `umd: { platform: "browser", minify: true }` — which makes the UMD bundle minified: `dist/dommatrix.js` shrinks from 19.0 kB to 10.5 kB (gzip 3.7 kB).
 - The `outExtensions` callback now maps the ESM output to `.mjs` explicitly. Vite+ 1.9 emits `.js` for the `es` format by default, which silently overwrote the UMD `dist/dommatrix.js` and left the `module` / `exports.import` fields pointing at a missing file.
 - Dropped the JSR / Deno distribution: `deno.json`, `deno.lock` and `scripts/update-deno.js` are removed, the release workflow is npm-only (`vp pm publish` with provenance), and the `prepublishOnly` hook no longer runs the Deno update.
+- Added the top-level `types` field (`./dist/dommatrix.d.ts`) to `package.json`, for the tools that resolve types from `main` / `module` instead of the `exports` map.
 
 ### Dependencies
 
-- Bump `vite-plus` from `1.6.0` to `1.9.0`, `vitest` and `@vitest/*` from `5.1.0` to `5.1.2`, `playwright` from `^1.65.1` to `^1.65.2` and `@types/node` from `^26.6.6` to `^26.6.11`.
+- Removed the `vitest` dev dependency, which is built into `vite-plus` — the tests import from `vite-plus/test`, and `vp test` runs the bundled Vitest. The `node_modules/.bin/vitest` binary (used by `vpr bench:docs`) is still resolved through the bundler's own dependency.
+- Bump `vite-plus` from `1.6.0` to `1.9.0` (bringing its bundled Vitest to `5.1.2`), the `@vitest/*` packages from `5.1.0` to `5.1.2`, `playwright` from `^1.65.1` to `^1.65.2` and `@types/node` from `^26.6.6` to `^26.6.11`.
 
 [3.1.5]: https://github.com/thednp/dommatrix/releases/tag/3.1.5
 

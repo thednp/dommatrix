@@ -182,7 +182,7 @@ For the complete JavaScript API, check the [JavaScript API](https://github.com/t
 
 | Property            | Description                         |
 | ------------------- | ----------------------------------- |
-| `CSSMatrix.version` | The library version, e.g. `"3.1.4"` |
+| `CSSMatrix.version` | The library version, e.g. `"3.1.5"` |
 
 ## CSSMatrix vs native DOMMatrix
 

@@ -45,7 +45,7 @@ element.style.transform = m.toString();
 
 **Static methods** — `fromString`, `fromArray`, `fromMatrix`, `toArray`, `isCompatibleArray`, `isCompatibleObject`, `Translate`, `Rotate`, `RotateAxisAngle`, `Scale`, `Skew`, `SkewX`, `SkewY`, `Multiply`.
 
-**Static properties** — `CSSMatrix.version` (the library version, e.g. `"3.1.4"`).
+**Static properties** — `CSSMatrix.version` (the library version, e.g. `"3.1.5"`).
 
 **Instance methods** — `setMatrixValue`, `translate` / `translateSelf`, `rotate` / `rotateSelf`, `rotateAxisAngle` / `rotateAxisAngleSelf`, `scale` / `scaleSelf`, `skew` / `skewSelf`, `skewX` / `skewXSelf`, `skewY` / `skewYSelf`, `multiply` / `multiplySelf`, `transformPoint`, `toArray`, `toFloat32Array`, `toFloat64Array`, `toString`, `toJSON`.
 
