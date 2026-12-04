@@ -5,8 +5,7 @@ export const getExampleDOM = () => {
   // framework of choice 😉
   // const div = document.createElement('div');
   const HTML = document.documentElement;
-  HTML.innerHTML = 
-`<head>
+  HTML.innerHTML = `<head>
   <meta charset="UTF-8">
   <title>DOMMatrix Testing Page</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">

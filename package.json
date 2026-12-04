@@ -1,6 +1,6 @@
 {
   "name": "@thednp/dommatrix",
-  "version": "3.1.4",
+  "version": "3.1.5",
   "description": "TypeScript shim for DOMMatrix",
   "keywords": [
     "css",
@@ -36,6 +36,7 @@
   "type": "module",
   "main": "./dist/dommatrix.js",
   "module": "./dist/dommatrix.mjs",
+  "types": "./dist/dommatrix.d.ts",
   "exports": {
     ".": {
       "types": "./dist/dommatrix.d.ts",
@@ -62,19 +63,17 @@
     "check:ts": "tsc --noEmit",
     "fix:ts": "vp lint src --fix",
     "build": "vp pack && vpr copy-docs",
-    "up:deno": "deno update --latest && deno run -A scripts/update-deno.js",
     "copy-docs": "cp dist/dommatrix.js docs/dommatrix.js && cp dist/dommatrix.js.map docs/dommatrix.js.map",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vpr up:deno",
+    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build",
     "prepare": "vp config"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-istanbul": "catalog:",
     "@vitest/ui": "catalog:",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "typescript": "^7.0.2",
-    "vite-plus": "catalog:",
-    "vitest": "catalog:"
+    "vite-plus": "catalog:"
   }
 }

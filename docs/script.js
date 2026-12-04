@@ -6,14 +6,9 @@ const span2 = dom.querySelector("span.row");
 const btn1 = document.getElementById("btn1");
 const btn2 = document.getElementById("btn2");
 let { value } = str;
-let includeFunction = [
-  "matrix",
-  "translate",
-  "rotate",
-  "scale",
-  "skew",
-  "perspective",
-].some((x) => value.includes(x));
+let includeFunction = ["matrix", "translate", "rotate", "scale", "skew", "perspective"].some((x) =>
+  value.includes(x),
+);
 value = includeFunction ? value : value.split(",").map(parseFloat);
 let matrix1 = new CSSMatrix(value);
 let matrix2 = new DOMMatrix(value);
@@ -21,21 +16,13 @@ let matrix2 = new DOMMatrix(value);
 btn1.addEventListener("click", (e) => {
   value = str.value;
   if (!value || !value.length) return;
-  includeFunction = [
-    "matrix",
-    "translate",
-    "rotate",
-    "scale",
-    "skew",
-    "perspective",
-  ].some((x) => value.includes(x));
+  includeFunction = ["matrix", "translate", "rotate", "scale", "skew", "perspective"].some((x) =>
+    value.includes(x),
+  );
 
   value = includeFunction ? value : value.split(",").map(parseFloat);
 
-  if (
-    (typeof value === "object" && [16, 6].includes(value.length)) ||
-    includeFunction
-  ) {
+  if ((typeof value === "object" && [16, 6].includes(value.length)) || includeFunction) {
     matrix1 = new CSSMatrix(value);
     matrix2 = new DOMMatrix(value);
   } else {

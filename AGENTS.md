@@ -12,11 +12,11 @@ The library is intentionally small and dependency-free. There are no runtime dep
 
 - **Language**: TypeScript 7 (`typescript@^7`), `strict` mode, `moduleResolution: "Bundler"`
 - **Package manager**: vite-plus aka vp
-- **Build**: [tsdown](https://tsdown.dev) (rolldown-based), config in `tsdown.config.ts` — produces ESM (`dommatrix.mjs`), CJS (`dommatrix.cjs`), UMD (`dommatrix.js`, global `CSSMatrix`) and bundled types (`dommatrix.d.ts`) into `dist/`
-- **JSR**: `deno.json` mirrors `package.json` (name, version, MIT license, keywords) and publishes the raw TypeScript source via `deno publish`. Keep `version` in sync between the two files
-- **Tests**: Vitest 5 in **browser mode** only (Playwright + Chromium, headless), with istanbul coverage in `vitest.config.ts`
+- **Build**: [tsdown](https://tsdown.dev) (rolldown-based) via the `pack` block of `vite.config.ts` — produces ESM (`dommatrix.mjs`), CJS (`dommatrix.cjs`), UMD (`dommatrix.js`, minified, global `CSSMatrix`) and bundled types (`dommatrix.d.ts`) into `dist/`
+- **JSR**: no longer published — the Deno/JSR distribution was dropped in 3.1.5 (`deno.json`, `deno.lock` and `scripts/update-deno.js` are gone), npm is the only registry
+- **Tests**: Vitest 5 in **browser mode** only (Playwright + Chromium, headless), with istanbul coverage configured in the `test` block of `vite.config.ts`
 - **Lint/format**: Vite+ (oxlint / oxfmt via `vp lint src` and `vp fmt src`) — not ESLint/Prettier
-- **Runtime requirement**: Node >= 20, vite-plus >= 1.6.0
+- **Runtime requirement**: Node >= 20, vite-plus >= 1.9.0
 
 ## Commands
 
@@ -36,14 +36,12 @@ vpr bench:docs     # run both bench suites (2x), write test/fixtures/bench-resul
 
 Always run `vpr lint` and `vpr test` after making changes.
 
-Deno equivalents: `deno task test`, `deno task lint`, `deno task check`, `deno task format` (also usable as bare `deno test`-style commands: `deno lint src`, `deno check src/index.ts`, `deno fmt src`, `deno doc src/index.ts`, `deno publish`).
-
 ## CI Workflows
 
 The GitHub Actions workflows are driven by Vite+; they use the `voidzero-dev/setup-vp` action (pinned to the exact release that ships with the pinned Vite+ version — never the frozen `v1` tag), which installs the `vp`/`vpr`/`vpx` binaries, the Node.js runtime, the package manager and the dependency cache.
 
 - `.github/workflows/ci.yml` — runs on pushes and pull requests; `vpr lint`, `vpr build` and `vpr test` (with `vp exec playwright install` for the browsers), then uploads the coverage report to Coveralls.
-- `.github/workflows/publish.yml` — runs on a published GitHub Release; sets up Deno as well, then publishes to npm with `vp pm publish` (provenance, `--ignore-scripts` so the release is built from the committed sources instead of the `prepublishOnly` dependency bump) and to JSR with `deno publish --allow-dirty` (the build step regenerates the committed `dist/` and `docs/` artifacts).
+- `.github/workflows/publish.yml` — runs on a published GitHub Release; publishes to npm with `vp pm publish` (provenance, `--ignore-scripts` so the release is built from the committed sources instead of the `prepublishOnly` dependency bump).
 - `.github/workflows/codeql.yml` — CodeQL analysis; the build step uses `vpr build` so the job has the same toolchain as the other workflows.
 
 Keep the `paths` filters of all three workflows in sync when adding a file that affects the build, the tests or the toolchain.
@@ -51,7 +49,7 @@ Keep the `paths` filters of all three workflows in sync when adding a file that 
 ## Project Structure
 
 - `src/index.ts` — the entire library (single file, ~1200 lines). The `CSSMatrix` class plus module-level helper functions (`Translate`, `Rotate`, `fromString`, etc.). Heavily documented with JSDoc.
-- `test/fixtures/index-3.0.x.ts` — snapshot of the pre-3.1.0 implementation used as the benchmark baseline by `test/dommatrix.bench.test.ts`. Excluded from coverage (see `vitest.config.ts`) and from JSR publish (only the `publish.include` files ship). Included in the `tsconfig.json` `include` so `vpr check:ts` covers it.
+- `test/fixtures/index-3.0.x.ts` — snapshot of the pre-3.1.0 implementation used as the benchmark baseline by `test/dommatrix.bench.test.ts`. Excluded from coverage (see the `test` block of `vite.config.ts`). Included in the `tsconfig.json` `include` so `vpr check:ts` covers it.
 - `src/types.ts` — exported types (`JSONMatrix`, `Matrix`, `Matrix3d`, `PointTuple`)
 - `test/dommatrix.test.ts` — the full test suite (Vitest, browser mode)
 - `test/dommatrix.bench.test.ts` — benchmark vs the `test/fixtures/index-3.0.x.ts` snapshot: parity suite (every op must match the backup within `1e-9`, runs in `vp test` and gates CI) + interleaved perf suite (auto-skipped under coverage)
@@ -67,7 +65,7 @@ Keep the `paths` filters of all three workflows in sync when adding a file that 
 ## Code Conventions
 
 - **Single default export**: `export default class CSSMatrix` — there are no runtime named exports. The helper types (`Matrix`, `Matrix3d`, `JSONMatrix`, `PointTuple`, `CSSMatrixInput`) are re-exported from `./types.ts` as type-only exports (`export type { ... } from "./types.ts"`)
-- **Style**: Deno-style — no semicolons, double quotes, 2-space indent, trailing commas. `deno lint` and `deno fmt src` enforce this; do not fight the formatter
+- **Style**: oxfmt style — semicolons, double quotes, 100-col width. `vp fmt src` (oxfmt) and `vpr lint` (oxlint + tsc) enforce this; do not fight the formatter
 - **No comments unless they are JSDoc** — the codebase uses JSDoc extensively on public API, matching the existing style
 - **Naming**: `m11`-`m44` are the canonical 3D values; `a`-`f` are the 2D aliases (getters/setters sync both)
 - **API design**: mirrors native `DOMMatrix` — immutable methods (`translate()`, `rotate()`, `scale()`, `skew()`, `multiply()`) return new matrices; `*Self` variants mutate and return `this`. Static helpers (`fromString`, `fromArray`, `fromMatrix`, `Translate`, `Rotate`, ...) live on the class as static properties
@@ -88,19 +86,20 @@ Keep the `paths` filters of all three workflows in sync when adding a file that 
 
 ## Releasing (patch/minor/major)
 
-1. Bump `version` in `package.json` **and** in `deno.json`
+1. Bump `version` in `package.json`
 2. Add an entry to `CHANGELOG.md` (Keep a Changelog style, date-stamped)
-3. Run `vpr build && vpr lint && vpr test` and `deno publish --dry-run --allow-dirty`
+3. Run `vpr build && vpr lint && vpr test`
 4. Commit, then tag with the **bare version number** (no `v` prefix — existing tags are `1.0.0` ... `3.1.2`)
 
-The GitHub Actions `publish.yml` workflow publishes to both npm and JSR on GitHub Release (JSR via OIDC when enabled on the scope, otherwise the `JSR_TOKEN` secret).
+The GitHub Actions `publish.yml` workflow publishes to npm on GitHub Release.
 
 Note: `prepublishOnly` runs `vp up --latest` (updates all deps), `vpr format`, `vpr lint`, `vpr build` — expect dependency bumps to land in the same commit if publishing.
 
 ## Gotchas
 
-- The build config is `tsdown.config.ts` (renamed from `tsdown.config.mts` in 3.1.2) and is wired into Vite+ through `vite.config.ts` (`pack: tsdownConfig`). The tsdown config relies on: object-form `entry` for the chunk name (`dommatrix`), an `outputOptions` override for UMD (it must spread defaults, otherwise `sourcemap` is silently dropped), and `outExtensions` to keep the `.d.ts` filename. `package.json` declares `"type": "module"`; `require()` still works because the `exports` map points at the explicit `.cjs` / `.mjs` files
-- With `deno.json` present, `deno lint` enforces `verbatim-module-syntax` — type-only imports (like `import type CSSMatrix from "."` in `src/types.ts`) must use `import type`
+- The build config is the `pack` block of `vite.config.ts` (moved from the standalone `tsdown.config.ts` in 3.1.5). It relies on: object-form `entry` for the chunk name (`dommatrix`), an `outputOptions` override for UMD (it must spread defaults, otherwise `sourcemap` is silently dropped), and `outExtensions` for the `.mjs` / `.d.ts` filenames. `package.json` declares `"type": "module"`; `require()` still works because the `exports` map points at the explicit `.cjs` / `.mjs` files
+- The tsdown/Vitest configs live in `vite.config.ts` (`pack` / `test` blocks); there are no separate `tsdown.config.ts` / `vitest.config.ts` files
+- The ESM output is named via the explicit `outExtensions` override (`js: ".mjs"`) — Vite+ 1.9 defaults the `es` format to `.js`, which would overwrite the UMD `dist/dommatrix.js`
 - Vitest runs only in browser mode; any Node-only concern (globals, `require()`, `process`) needs the stubbed-global test pattern
 - **Browser `console.table` is NOT forwarded to the terminal** — both bench suites accumulate rows on `globalThis` (`__CSSMATRIX_BENCH__`, `__CSSMATRIX_NATIVE_BENCH__`, inspectable in `vpr test-ui` devtools) and print a pad-aligned `console.log` table in `afterAll`. `console.log` in `afterAll` _does_ forward (but only with the verbose reporter — see next bullet).
 - **The `BENCHMARK.md` tables are generated** by `vpr bench:docs` (`scripts/update-benchmark.js`) from `test/fixtures/bench-results.json` — do not hand-edit the blocks between the `<!-- b1 -->`/`<!-- /b1 -->` and `<!-- b2 -->`/`<!-- /b2 -->` markers (the tables and their interpretation only), nor the `<!-- b-updated -->`/`<!-- /b-updated -->` date stamp; the intro and the closing conclusion are otherwise static. The script also regenerates the short README `## Benchmarks` summary — a "X–Yx faster" report with a last-updated line, linking to `BENCHMARK.md` — by writing between the `<!-- b-summary -->`/`<!-- /b-summary -->` markers of the section bounded by the `## Benchmarks` and `## Demo` headings (the script fails if that boundary is not found). It spawns vitest with `--reporter=verbose` (the default reporter does not forward browser `console.log`), parses the two `afterAll` tables from stdout, runs each suite twice and reports medians. Grouping thresholds: vs-3.0.x buckets at 6x / 2x / 1.12x (ratio >= 6 “Large”, >= 2 “Moderate”, >= 1.12 “Mild”, else “At parity”); native is split three-way at ±5% (the measured noise floor).
@@ -108,7 +107,7 @@ Note: `prepublishOnly` runs `vp up --latest` (updates all deps), `vpr format`, `
 - **Interleaved sampling**: `bench(a, b, iterations)` warms up both implementations, then takes 2 alternating samples each and reports medians. Sequential per-implementation measurement biases toward the first implementation (~20-30%) because the second's allocations raise GC pressure. Identical files must measure ~0.92-1.09x.
 - Native DOMMatrix quirks that shaped `test/native.bench.test.ts`: Chrome lacks `DOMMatrix.fromArray` (use `DOMMatrix.fromMatrix(values)`); native has no `skew()`/`skewSelf()` (only `skewX`/`skewY`); `rotateAxisAngle(x, y, z, angle)` takes the angle last; `DOMPoint` exposes `x/y/z/w` as prototype getters so `Object.keys()` is empty — extract values into a plain object before comparing; the bench test needs a long timeout (120s) because 23 interleaved cases take ~15s.
 - `rotateAxisAngle`/`rotateAxisAngleSelf` throw only when any of the 4 values is non-finite; zero-length vector returns a copy (or `this` for the `Self` variant)
-- `deno lint` runs on `src/` only — the `tsconfig.json` `include` is `["src/*"]`, `noEmit: true`
+- `vp lint src` (oxlint) runs on `src/` only — the `tsconfig.json` `include` is `["src/*"]`, `noEmit: true`
 
 <!--VITE PLUS START-->
 

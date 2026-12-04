@@ -546,4 +546,3 @@ export default class CSSMatrix {
   transformPoint(t: PointTuple | DOMPoint): PointTuple | DOMPoint;
 }
 export type { CSSMatrixInput, JSONMatrix, Matrix, Matrix3d, PointTuple };
-//# sourceMappingURL=dommatrix.d.ts.map

@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.5] - 2026-12-04
+
+### Changed
+
+- Tooling maintenance: the tsdown and Vitest configurations are now inlined in `vite.config.ts`, and `tsdown.config.ts` / `vitest.config.ts` are gone. Each build format now declares its platform — `es: { platform: "neutral" }`, `cjs: { platform: "node" }` and `umd: { platform: "browser", minify: true }` — which makes the UMD bundle minified: `dist/dommatrix.js` shrinks from 19.0 kB to 10.5 kB (gzip 3.7 kB).
+- The `outExtensions` callback now maps the ESM output to `.mjs` explicitly. Vite+ 1.9 emits `.js` for the `es` format by default, which silently overwrote the UMD `dist/dommatrix.js` and left the `module` / `exports.import` fields pointing at a missing file.
+- Dropped the JSR / Deno distribution: `deno.json`, `deno.lock` and `scripts/update-deno.js` are removed, the release workflow is npm-only (`vp pm publish` with provenance), and the `prepublishOnly` hook no longer runs the Deno update.
+
+### Dependencies
+
+- Bump `vite-plus` from `1.6.0` to `1.9.0`, `vitest` and `@vitest/*` from `5.1.0` to `5.1.2`, `playwright` from `^1.65.1` to `^1.65.2` and `@types/node` from `^26.6.6` to `^26.6.11`.
+
+[3.1.5]: https://github.com/thednp/dommatrix/releases/tag/3.1.5
+
 ## [3.1.4] - 2026-11-15
 
 ### Changed

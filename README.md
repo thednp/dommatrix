@@ -2,7 +2,6 @@
 
 [![Coverage Status](https://coveralls.io/repos/github/thednp/dommatrix/badge.svg)](https://coveralls.io/github/thednp/dommatrix)
 [![NPM Version](https://img.shields.io/npm/v/@thednp/dommatrix.svg)](https://www.npmjs.com/package/@thednp/dommatrix)
-[![JSR Version](https://img.shields.io/jsr/v/@thednp/dommatrix.svg)](https://jsr.io/@thednp/dommatrix)
 [![NPM Downloads](https://img.shields.io/npm/dm/@thednp/dommatrix.svg)](http://npm-stat.com/charts.html?@thednp/dommatrix)
 [![ci](https://github.com/thednp/dommatrix/actions/workflows/ci.yml/badge.svg)](https://github.com/thednp/dommatrix/actions/workflows/ci.yml)
 [![jsDelivr](https://data.jsdelivr.com/v1/package/npm/@thednp/dommatrix/badge)](https://www.jsdelivr.com/package/npm/@thednp/dommatrix)
@@ -37,11 +36,11 @@ A TypeScript sourced [DOMMatrix](https://developer.mozilla.org/en-US/docs/Web/AP
 
 <!-- b-summary -->
 
-`CSSMatrix` is **1.1x–89x faster** than the previous 3.0.x release series and **1.3x–166x faster** than the native `DOMMatrix` — except `toString()`, which native does ~1.2x faster.
+`CSSMatrix` is **1.1x–91x faster** than the previous 3.0.x release series and **1.3x–164x faster** than the native `DOMMatrix` — except `toString()`, which native does ~1.2x faster.
 
 Every operation's result matches the previous release series and the native `DOMMatrix` to within `1e-9` (output is indistinguishable at the 9th decimal place). Full methodology, per-operation results and interpretation: [BENCHMARK](BENCHMARK.md).
 
-Last updated: **2026-11-15**.
+Last updated: **2026-12-04**.
 
 <!-- /b-summary -->
 
@@ -56,14 +55,6 @@ npm install @thednp/dommatrix
 # pnpm add @thednp/dommatrix
 # bun add @thednp/dommatrix
 # deno add npm:@thednp/dommatrix
-# deno add jsr:@thednp/dommatrix
-# npx jsr add @thednp/dommatrix
-```
-
-Install from [JSR](https://jsr.io/@thednp/dommatrix) and import the raw TypeScript source:
-
-```ts
-import CSSMatrix from "jsr:@thednp/dommatrix";
 ```
 
 Download the latest version and copy the `dist/dommatrix.js` file to your project assets folder, then load the file in your front-end:

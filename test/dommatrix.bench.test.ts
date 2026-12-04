@@ -14,7 +14,7 @@ const bench = (a: () => unknown, b: () => unknown, iterations: number): [number,
     const start = performance.now();
     let sink: unknown;
     for (let i = 0; i < iterations; i++) sink = run();
-    void sink;
+    sink;
     return iterations / ((performance.now() - start) / 1000);
   };
   sample(a);

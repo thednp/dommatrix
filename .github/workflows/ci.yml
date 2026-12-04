@@ -10,11 +10,8 @@ on:
       - package.json
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
-      - deno.json
       - tsconfig.json
       - vite.config.ts
-      - vitest.config.ts
-      - tsdown.config.ts
       - .github/workflows/ci.yml
   pull_request:
     branches:
@@ -26,11 +23,8 @@ on:
       - package.json
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
-      - deno.json
       - tsconfig.json
       - vite.config.ts
-      - vitest.config.ts
-      - tsdown.config.ts
       - .github/workflows/ci.yml
 jobs:
   test:

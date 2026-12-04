@@ -1,5 +1,10 @@
+/*!
+* @thednp/dommatrix v3.1.5 (https://thednp.github.io/dommatrix/)
+* Copyright 2020-2026 © thednp
+* Licensed under MIT (https://github.com/thednp/dommatrix/blob/master/LICENSE)
+*/
 // package.json
-var version = "3.1.4";
+var version = "3.1.5";
 // src/index.ts
 /** The property names of a JSONMatrix, used for compatibility checks */
 const JSON_KEYS = Object.keys({
@@ -148,7 +153,7 @@ const fromMatrix = (m, target) => {
 /** The CSS angle units and their conversion factor to degrees. */
 const angleUnits = {
 	deg: 1,
-	grad: 360 / 400,
+	grad: .9,
 	rad: 180 / Math.PI,
 	turn: 360
 };

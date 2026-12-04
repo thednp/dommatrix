@@ -1,336 +1,336 @@
 {
-  "date": "2026-11-15",
+  "date": "2026-12-04",
   "backup": [
     {
       "op": "new CSSMatrix()",
       "parity": "ok",
-      "backup": 38461539,
-      "current": 40816327,
-      "ratio": 1.061224487142857
+      "backup": 36363636,
+      "current": 40816326,
+      "ratio": 1.1224489762244898
     },
     {
       "op": "new CSSMatrix(matrix 2D)",
       "parity": "ok",
-      "backup": 793651,
-      "current": 970874,
-      "ratio": 1.2233009219417603
+      "backup": 788644,
+      "current": 1028807,
+      "ratio": 1.3045265037203098
     },
     {
       "op": "new CSSMatrix(transform list)",
       "parity": "ok",
-      "backup": 313972,
-      "current": 671141,
-      "ratio": 2.137582332182488
+      "backup": 310559,
+      "current": 668896,
+      "ratio": 2.153845163076903
     },
     {
       "op": "new CSSMatrix(matrix3d)",
       "parity": "ok",
-      "backup": 723589,
-      "current": 597372,
-      "ratio": 0.8255681056511363
+      "backup": 737463,
+      "current": 572738,
+      "ratio": 0.7766328615808522
     },
     {
       "op": "fromArray",
       "parity": "ok",
-      "backup": 3267974,
-      "current": 3355705,
-      "ratio": 1.02684568481879
+      "backup": 3311258,
+      "current": 3424658,
+      "ratio": 1.0342468028767315
     },
     {
       "op": "fromMatrix",
       "parity": "ok",
-      "backup": 2415459,
-      "current": 15151515,
-      "ratio": 6.272727046909097
+      "backup": 2427184,
+      "current": 15625000,
+      "ratio": 6.437501236000237
     },
     {
       "op": "setMatrixValue (array)",
       "parity": "ok",
-      "backup": 7142857,
-      "current": 9433962,
-      "ratio": 1.3207547064150942
+      "backup": 6666667,
+      "current": 9259259,
+      "ratio": 1.388888780555561
     },
     {
       "op": "setMatrixValue (transform list)",
       "parity": "ok",
-      "backup": 833333,
+      "backup": 823045,
       "current": 2020202,
-      "ratio": 2.424243369697348
+      "ratio": 2.454546227727524
     },
     {
       "op": "multiply",
       "parity": "ok",
-      "backup": 2427184,
+      "backup": 2439024,
       "current": 16666667,
-      "ratio": 6.86666812240028
+      "ratio": 6.83333456333353
     },
     {
       "op": "multiplySelf",
       "parity": "ok",
-      "backup": 1483680,
+      "backup": 1510574,
       "current": 26315789,
-      "ratio": 17.736836110212444
+      "ratio": 17.42105252705263
     },
     {
       "op": "translate",
       "parity": "ok",
-      "backup": 2178649,
-      "current": 27777778,
-      "ratio": 12.750001491750163
+      "backup": 2183406,
+      "current": 28571429,
+      "ratio": 13.085715162457188
     },
     {
       "op": "translateSelf",
       "parity": "ok",
-      "backup": 1430615,
-      "current": 71428571,
-      "ratio": 49.92857687078634
+      "backup": 1420455,
+      "current": 71428572,
+      "ratio": 50.28569859657645
     },
     {
       "op": "rotate",
       "parity": "ok",
-      "backup": 1808318,
+      "backup": 1795332,
       "current": 9803922,
-      "ratio": 5.42156965754917
+      "ratio": 5.460784969019658
     },
     {
       "op": "rotateSelf",
       "parity": "ok",
-      "backup": 1219512,
-      "current": 16393443,
-      "ratio": 13.442625410820066
+      "backup": 1201923,
+      "current": 15873016,
+      "ratio": 13.20635015720641
     },
     {
       "op": "rotateAxisAngle",
       "parity": "ok",
-      "backup": 2173913,
-      "current": 8771930,
-      "ratio": 4.035087880701758
+      "backup": 2202643,
+      "current": 9090909,
+      "ratio": 4.127273007927295
     },
     {
       "op": "scale",
       "parity": "ok",
-      "backup": 2247191,
-      "current": 30303030,
-      "ratio": 13.484848417424242
+      "backup": 2212389,
+      "current": 29411765,
+      "ratio": 13.294120066588652
     },
     {
       "op": "scaleSelf",
       "parity": "ok",
-      "backup": 1457726,
-      "current": 100000000,
-      "ratio": 68.59999753040009
+      "backup": 1449275,
+      "current": 90909091,
+      "ratio": 62.72728847182212
     },
     {
       "op": "skew",
       "parity": "ok",
-      "backup": 2016129,
+      "backup": 2040816,
       "current": 27027027,
-      "ratio": 13.40540560648649
+      "ratio": 13.243245348919256
     },
     {
       "op": "skewSelf",
       "parity": "ok",
-      "backup": 1410437,
+      "backup": 1371742,
       "current": 125000000,
-      "ratio": 88.62501480037747
+      "ratio": 91.12500747225062
     },
     {
       "op": "transformPoint",
       "parity": "ok",
-      "backup": 30303030,
-      "current": 33333333,
-      "ratio": 1.1
+      "backup": 31250000,
+      "current": 32258064,
+      "ratio": 1.032258048
     },
     {
       "op": "toString",
       "parity": "ok",
-      "backup": 2427184,
-      "current": 2551020,
-      "ratio": 1.0510204417959248
+      "backup": 2369668,
+      "current": 2525253,
+      "ratio": 1.0656568768283152
     },
     {
       "op": "toJSON",
       "parity": "ok",
-      "backup": 3039514,
+      "backup": 3012048,
       "current": 20408163,
-      "ratio": 6.714284915285799
+      "ratio": 6.775510549632675
     },
     {
       "op": "toFloat32Array",
       "parity": "ok",
-      "backup": 8771930,
-      "current": 11363636,
-      "ratio": 1.2954544780909105
+      "backup": 8928571,
+      "current": 10869565,
+      "ratio": 1.2173913384347843
     },
     {
       "op": "is2D + isIdentity",
       "parity": "ok",
-      "backup": 149253731,
-      "current": 147058824,
-      "ratio": 0.9852941230661765
+      "backup": 151515151,
+      "current": 149253731,
+      "ratio": 0.9850746279492537
     }
   ],
   "native": [
     {
       "op": "new Matrix()",
       "parity": "ok",
-      "shim": 86956522,
-      "native": 524521,
-      "ratio": 165.78272747897606
+      "shim": 90909091,
+      "native": 555556,
+      "ratio": 163.6362328910137
     },
     {
       "op": "new Matrix(matrix 2D)",
       "parity": "ok",
-      "shim": 931099,
-      "native": 425532,
-      "ratio": 2.1880822123835575
+      "shim": 978474,
+      "native": 402253,
+      "ratio": 2.4324840336802955
     },
     {
       "op": "new Matrix(transform list)",
       "parity": "ok",
-      "shim": 706714,
+      "shim": 701754,
       "native": 392157,
-      "ratio": 1.8021200692579757
+      "ratio": 1.7894720736847742
     },
     {
       "op": "new Matrix(matrix3d)",
       "parity": "ok",
-      "shim": 560538,
-      "native": 421941,
-      "ratio": 1.3284748341592783
+      "shim": 533049,
+      "native": 413565,
+      "ratio": 1.2889122628849152
     },
     {
       "op": "static from values",
       "parity": "ok",
-      "shim": 3448276,
-      "native": 385505,
-      "ratio": 8.944828212344847
+      "shim": 3289474,
+      "native": 386698,
+      "ratio": 8.506571019244992
     },
     {
       "op": "fromMatrix",
       "parity": "ok",
-      "shim": 848896,
-      "native": 229991,
-      "ratio": 3.6909966042149476
+      "shim": 789889,
+      "native": 229463,
+      "ratio": 3.442337108814929
     },
     {
       "op": "setMatrixValue (transform list)",
       "parity": "ok",
-      "shim": 1818182,
-      "native": 546448,
-      "ratio": 3.327273592363775
+      "shim": 1769912,
+      "native": 555556,
+      "ratio": 3.185839051328759
     },
     {
       "op": "multiply",
       "parity": "ok",
-      "shim": 841751,
-      "native": 220070,
-      "ratio": 3.8249238878538647
+      "shim": 772798,
+      "native": 215517,
+      "ratio": 3.5857867360811446
     },
     {
       "op": "multiplySelf",
       "parity": "ok",
       "shim": 12500000,
-      "native": 255885,
-      "ratio": 48.8500693670985
+      "native": 255493,
+      "ratio": 48.92501947215775
     },
     {
       "op": "translate",
       "parity": "ok",
-      "shim": 1536098,
-      "native": 434405,
-      "ratio": 3.536096499810085
+      "shim": 1477105,
+      "native": 445633,
+      "ratio": 3.314622121790801
     },
     {
       "op": "translateSelf",
       "parity": "ok",
-      "shim": 19607843,
-      "native": 590319,
-      "ratio": 33.21567322075013
+      "shim": 27777778,
+      "native": 574383,
+      "ratio": 48.36107266405865
     },
     {
       "op": "rotate",
       "parity": "ok",
-      "shim": 1275510,
-      "native": 421763,
-      "ratio": 3.0242339892309187
+      "shim": 1230012,
+      "native": 429000,
+      "ratio": 2.867160839160839
     },
     {
       "op": "rotateSelf",
       "parity": "ok",
-      "shim": 4587156,
-      "native": 535906,
-      "ratio": 8.559627994461716
+      "shim": 4310345,
+      "native": 505817,
+      "ratio": 8.52155028399599
     },
     {
       "op": "rotateAxisAngle",
       "parity": "ok",
-      "shim": 4504505,
+      "shim": 4237288,
       "native": 471698,
-      "ratio": 9.549552891892693
+      "ratio": 8.983052715932653
     },
     {
       "op": "scale",
       "parity": "ok",
-      "shim": 1655629,
-      "native": 435350,
-      "ratio": 3.8029838061329966
+      "shim": 1540832,
+      "native": 416146,
+      "ratio": 3.7026235984486213
     },
     {
       "op": "scaleSelf",
       "parity": "ok",
-      "shim": 18518519,
-      "native": 532481,
-      "ratio": 34.77780240046124
+      "shim": 19607843,
+      "native": 567537,
+      "ratio": 34.549012663491546
     },
     {
       "op": "skewX",
       "parity": "ok",
-      "shim": 1517451,
-      "native": 449438,
-      "ratio": 3.3763299943484975
+      "shim": 1623377,
+      "native": 439754,
+      "ratio": 3.6915570978319696
     },
     {
       "op": "skewXSelf",
       "parity": "ok",
-      "shim": 21276596,
-      "native": 569152,
-      "ratio": 37.38297677948949
+      "shim": 20408163,
+      "native": 543183,
+      "ratio": 37.57143172742888
     },
     {
       "op": "transformPoint",
       "parity": "ok",
-      "shim": 30303030,
-      "native": 2610966,
-      "ratio": 11.606060745333336
+      "shim": 25641026,
+      "native": 2427184,
+      "ratio": 10.56410474030811
     },
     {
       "op": "toJSON",
       "parity": "ok",
-      "shim": 933707,
-      "native": 451264,
-      "ratio": 2.0690925932491844
+      "shim": 831255,
+      "native": 461681,
+      "ratio": 1.8004964466807167
     },
     {
       "op": "toFloat32Array",
       "parity": "ok",
-      "shim": 515464,
-      "native": 541712,
-      "ratio": 0.9515462090557344
+      "shim": 508130,
+      "native": 511247,
+      "ratio": 0.9939031427079279
     },
     {
       "op": "toString",
       "parity": "-",
-      "shim": 666667,
-      "native": 816993,
-      "ratio": 0.816000871488495
+      "shim": 653595,
+      "native": 800000,
+      "ratio": 0.81699375
     },
     {
       "op": "is2D + isIdentity",
       "parity": "ok",
-      "shim": 178571429,
-      "native": 101010101,
-      "ratio": 1.7678571472767857
+      "shim": 175438596,
+      "native": 98039216,
+      "ratio": 1.7894736734736842
     }
   ]
 }
