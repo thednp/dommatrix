@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.6] - 2026-12-06
+
+### Changed
+
+- Tooling maintenance: added `target: "esnext"` to the root Vite+ config and the ESM format entry in `vite.config.ts` so the ESM bundle targets modern syntax; the UMD bundle stays `platform: "browser"` with `minify: true`.
+- CI and release workflows: switched `vp exec playwright install` to `vpx playwright install` for installing Playwright browsers.
+- Rebuilt `dist/` and `docs/dommatrix.js` with version `3.1.6`.
+- Updated installation instructions replaced `deno add` with `vp add` (vite+).
+
+[3.1.6]: https://github.com/thednp/dommatrix/releases/tag/3.1.6
+
 ## [3.1.5] - 2026-12-04
 
 ### Changed

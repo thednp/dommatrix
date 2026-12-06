@@ -54,7 +54,7 @@ See DOMMatrix shim in action, [click me](https://thednp.github.io/dommatrix) and
 npm install @thednp/dommatrix
 # pnpm add @thednp/dommatrix
 # bun add @thednp/dommatrix
-# deno add npm:@thednp/dommatrix
+# vp add @thednp/dommatrix
 ```
 
 Download the latest version and copy the `dist/dommatrix.js` file to your project assets folder, then load the file in your front-end:
@@ -182,7 +182,7 @@ For the complete JavaScript API, check the [JavaScript API](https://github.com/t
 
 | Property            | Description                         |
 | ------------------- | ----------------------------------- |
-| `CSSMatrix.version` | The library version, e.g. `"3.1.5"` |
+| `CSSMatrix.version` | The library version, e.g. `"3.1.6"` |
 
 ## CSSMatrix vs native DOMMatrix
 

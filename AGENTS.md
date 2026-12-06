@@ -95,6 +95,18 @@ The GitHub Actions `publish.yml` workflow publishes to npm on GitHub Release.
 
 Note: `prepublishOnly` runs `vp up --latest` (updates all deps), `vpr format`, `vpr lint`, `vpr build` — expect dependency bumps to land in the same commit if publishing.
 
+## Publish Check
+
+Run this before every release, including after dependency-only changes:
+
+- **No `istanbul ignore` comments in emitted JS.** `grep -rn "istanbul ignore" dist/ docs/dommatrix.js` must be empty. (Inline `// istanbul ignore else` markers in `src/index.ts` are fine — they live in source only.)
+- **Wiki, README, AGENTS.md, llms.txt up to date.** Confirm each doc's version examples (`CSSMatrix.version`) and install steps match `package.json` and the implementation.
+- **`package.json` has a proper version bump and up-to-date dependencies.** `version` in `package.json` matches `llms.txt` "Current version" and the latest CHANGELOG entry; no dependency listed in `package.json` that is built into Vite+ (e.g. `vitest` is bundled by `vite-plus` and should not be a separate dev dependency); `pnpm-lock.yaml` is in sync with `pnpm-workspace.yaml`.
+- **All tests pass with 100% coverage.** `vpr test` exits 0 and the istanbul report shows 100% statements / branches / functions / lines.
+- **GitHub workflows are up to date and 100% functional.** `actionlint` reports no issues; both `ci.yml` and `publish.yml` run `vp exec playwright install` **only if** `playwright` is present in `package.json` dependencies; the `voidzero-dev/setup-vp` action is pinned to an exact release (never the frozen `v1` tag); `paths` filters cover the toolchain files (`pnpm-lock.yaml`, `pnpm-workspace.yaml`, `vite.config.ts`, `vitest.config.ts`).
+- **No Deno tooling remains.** `deno.json`, `deno.lock`, `scripts/update-deno.js` are gone; no references to `deno fmt`, `deno lint`, `deno publish`, `deno task`, or `deno/check` in `*.md`, `*.json`, `*.yml`, `*.ts`, or `*.js` (outside `CHANGELOG.md` history).
+- **Installation guide in every `*.md` doc.** README, AGENTS.md, and llms.txt list install commands in this exact order: **npm → pnpm → bun → vp (Vite+)** (e.g. `npm install @thednp/dommatrix`, `# pnpm add @thednp/dommatrix`, `# bun add @thednp/dommatrix`, `# vp add @thednp/dommatrix`).
+
 ## Gotchas
 
 - The build config is the `pack` block of `vite.config.ts` (moved from the standalone `tsdown.config.ts` in 3.1.5). It relies on: object-form `entry` for the chunk name (`dommatrix`), an `outputOptions` override for UMD (it must spread defaults, otherwise `sourcemap` is silently dropped), and `outExtensions` for the `.mjs` / `.d.ts` filenames. `package.json` declares `"type": "module"`; `require()` still works because the `exports` map points at the explicit `.cjs` / `.mjs` files

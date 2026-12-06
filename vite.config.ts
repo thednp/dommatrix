@@ -42,12 +42,13 @@ export default defineConfig({
   pack: {
     entry: { dommatrix: "src/index.ts" },
     format: {
-      es: { platform: "neutral" },
+      es: { platform: "neutral", target: "esnext" },
       cjs: { dts: false, platform: "node" },
       umd: { dts: false, minify: true, platform: "browser" },
     },
     globalName: "CSSMatrix",
     sourcemap: true,
+    target: "esnext",
     dts: true,
     outExtensions: ({ format }) => (format === "es" ? { js: ".mjs", dts: ".d.ts" } : undefined),
     outputOptions: (options, format) =>
