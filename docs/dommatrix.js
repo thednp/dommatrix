@@ -1,3 +1,4 @@
+/*! @thednp/dommatrix v3.1.7 | thednp © 2026 | MIT-License */
 (function (e, t) {
   typeof exports == `object` && typeof module < `u`
     ? (module.exports = t())
@@ -5,7 +6,7 @@
       ? define([], t)
       : ((e = typeof globalThis < `u` ? globalThis : e || self), (e.CSSMatrix = t()));
 })(this, function () {
-  var e = `3.1.6`;
+  var e = `3.1.7`;
   let t = Object.keys({
       a: 1,
       b: 0,

@@ -1,10 +1,5 @@
-/*!
- * @thednp/dommatrix v3.1.6 (https://thednp.github.io/dommatrix/)
- * Copyright 2020-2026 © thednp
- * Licensed under MIT (https://github.com/thednp/dommatrix/blob/master/LICENSE)
- */
 // package.json
-var version = "3.1.6";
+var version = "3.1.7";
 // src/index.ts
 /** The property names of a JSONMatrix, used for compatibility checks */
 const JSON_KEYS = Object.keys({

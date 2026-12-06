@@ -3,13 +3,13 @@ import { playwright } from "vite-plus/test/browser-playwright";
 import pkg from "./package.json" with { type: "JSON" };
 
 const year = new Date().getFullYear();
-const publishYear = 2020;
-const years = year > publishYear ? `${publishYear}-${year}` : `${year}`;
-const banner = `/*!
-* @thednp/dommatrix v${pkg.version} (${pkg.homepage})
-* Copyright ${years} © ${pkg.author}
-* Licensed under MIT (https://github.com/thednp/dommatrix/blob/master/LICENSE)
-*/`;
+// const publishYear = 2020;
+// const years = year > publishYear ? `${publishYear}-${year}` : `${year}`;
+// const banner = `/*!
+// * @thednp/dommatrix v${pkg.version} (${pkg.homepage})
+// * Copyright ${years} © ${pkg.author}
+// * Licensed under MIT (https://github.com/thednp/dommatrix/blob/master/LICENSE)
+// */`;
 const miniBanner = `/*! @thednp/dommatrix v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
 export default defineConfig({
@@ -44,7 +44,7 @@ export default defineConfig({
     format: {
       es: { platform: "neutral", target: "esnext" },
       cjs: { dts: false, platform: "node" },
-      umd: { dts: false, minify: true, platform: "browser" },
+      umd: { dts: false, minify: true, platform: "browser", banner: miniBanner },
     },
     globalName: "CSSMatrix",
     sourcemap: true,
@@ -57,12 +57,10 @@ export default defineConfig({
             ...options,
             entryFileNames: "[name].js",
             chunkFileNames: "[name].js",
-            banner: miniBanner,
             comments: false,
           }
         : {
             ...options,
-            banner: banner,
             comments: { jsdoc: true, annotation: false },
           },
   },
