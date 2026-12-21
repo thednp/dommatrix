@@ -23,30 +23,30 @@ Ratio = 3.1.x ops/s ÷ 3.0.x ops/s.
 
 **Large wins (6.4x–91x)**:
 
-| Operation | Ratio | Operation | Ratio |
-| --- | --- | --- | --- |
-| `fromMatrix` | ~6.4x | `multiply` | ~6.8x |
-| `multiplySelf` | ~17x | `translate` | ~13x |
-| `translateSelf` | ~50x | `rotateSelf` | ~13x |
-| `scale` | ~13x | `scaleSelf` | ~63x |
-| `skew` | ~13x | `skewSelf` | ~91x |
-| `toJSON` | ~6.8x | | | |
+| Operation       | Ratio | Operation    | Ratio |
+| --------------- | ----- | ------------ | ----- |
+| `fromMatrix`    | ~6.4x | `multiply`   | ~6.8x |
+| `multiplySelf`  | ~17x  | `translate`  | ~13x  |
+| `translateSelf` | ~50x  | `rotateSelf` | ~13x  |
+| `scale`         | ~13x  | `scaleSelf`  | ~63x  |
+| `skew`          | ~13x  | `skewSelf`   | ~91x  |
+| `toJSON`        | ~6.8x |              |       |     |
 
 **Moderate wins (2.2x–5.5x)**:
 
-| Operation | Ratio | Operation | Ratio |
-| --- | --- | --- | --- |
+| Operation                       | Ratio | Operation                         | Ratio |
+| ------------------------------- | ----- | --------------------------------- | ----- |
 | `new CSSMatrix(transform list)` | ~2.2x | `setMatrixValue (transform list)` | ~2.5x |
-| `rotate` | ~5.5x | `rotateAxisAngle` | ~4.1x |
+| `rotate`                        | ~5.5x | `rotateAxisAngle`                 | ~4.1x |
 
 **Mild wins (1.1x–1.4x)**:
 
-| Operation | Ratio |
-| --- | --- |
-| `new CSSMatrix()` | ~1.1x |
+| Operation                  | Ratio |
+| -------------------------- | ----- |
+| `new CSSMatrix()`          | ~1.1x |
 | `new CSSMatrix(matrix 2D)` | ~1.3x |
-| `setMatrixValue (array)` | ~1.4x |
-| `toFloat32Array` | ~1.2x |
+| `setMatrixValue (array)`   | ~1.4x |
+| `toFloat32Array`           | ~1.2x |
 
 **At parity (0.78x–1.1x)** — unchanged code paths, no regression:
 
@@ -62,26 +62,26 @@ Ratio = shim ops/s ÷ native ops/s.
 
 **Shim faster (1.3x–164x)**:
 
-| Operation | Ratio | Operation | Ratio |
-| --- | --- | --- | --- |
-| `new Matrix()` | ~164x | `new Matrix(matrix 2D)` | ~2.4x |
-| `new Matrix(transform list)` | ~1.8x | `new Matrix(matrix3d)` | ~1.3x |
-| `static from values` | ~8.5x | `fromMatrix` | ~3.4x |
-| `setMatrixValue (transform list)` | ~3.2x | `multiply` | ~3.6x |
-| `multiplySelf` | ~49x | `translate` | ~3.3x |
-| `translateSelf` | ~48x | `rotate` | ~2.9x |
-| `rotateSelf` | ~8.5x | `rotateAxisAngle` | ~9.0x |
-| `scale` | ~3.7x | `scaleSelf` | ~35x |
-| `skewX` | ~3.7x | `skewXSelf` | ~38x |
-| `transformPoint` | ~11x | `toJSON` | ~1.8x |
-| `is2D + isIdentity` | ~1.8x | | | |
+| Operation                         | Ratio | Operation               | Ratio |
+| --------------------------------- | ----- | ----------------------- | ----- |
+| `new Matrix()`                    | ~164x | `new Matrix(matrix 2D)` | ~2.4x |
+| `new Matrix(transform list)`      | ~1.8x | `new Matrix(matrix3d)`  | ~1.3x |
+| `static from values`              | ~8.5x | `fromMatrix`            | ~3.4x |
+| `setMatrixValue (transform list)` | ~3.2x | `multiply`              | ~3.6x |
+| `multiplySelf`                    | ~49x  | `translate`             | ~3.3x |
+| `translateSelf`                   | ~48x  | `rotate`                | ~2.9x |
+| `rotateSelf`                      | ~8.5x | `rotateAxisAngle`       | ~9.0x |
+| `scale`                           | ~3.7x | `scaleSelf`             | ~35x  |
+| `skewX`                           | ~3.7x | `skewXSelf`             | ~38x  |
+| `transformPoint`                  | ~11x  | `toJSON`                | ~1.8x |
+| `is2D + isIdentity`               | ~1.8x |                         |       |     |
 
-*¹ measured as construct + `toJSON()`; native's `toJSON()` is a slow JS↔C++ bridge that dominates this row.*
+_¹ measured as construct + `toJSON()`; native's `toJSON()` is a slow JS↔C++ bridge that dominates this row._
 
 **Native faster**:
 
-| Operation | Ratio |
-| --- | --- |
+| Operation  | Ratio                        |
+| ---------- | ---------------------------- |
 | `toString` | ~0.82x (native ~1.2x faster) |
 
 **At parity** — noise-floor territory (identical files measure ~0.92–1.09x):

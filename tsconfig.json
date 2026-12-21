@@ -1,5 +1,4 @@
 {
-  // https://janessagarrow.com/blog/typescript-and-esbuild/
   "compilerOptions": {
     "lib": ["DOM", "ESNext", "DOM.Iterable"],
     "module": "ESNext",
@@ -10,6 +9,8 @@
     "useDefineForClassFields": true,
     "strict": true,
     "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "isolatedModules": true,
@@ -17,10 +18,15 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "removeComments": false,
+    "allowImportingTsExtensions": true,
     "allowSyntheticDefaultImports": true,
     "noEmit": true,
-    "checkJs": true
+    "checkJs": true,
+    "skipLibCheck": true,
+    "paths": {
+      "~/*": ["./src/*"]
+    }
   },
-  "include": ["src/*"],
+  "include": ["src/*", "src/**/*"],
   "exclude": ["node_modules", "experiments", "coverage", "dist"]
 }

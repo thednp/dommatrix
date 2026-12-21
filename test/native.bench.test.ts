@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "vite-plus/test";
-import CSSMatrix from "../src/index";
+import CSSMatrix from "../src/index.ts";
 
 const median = (values: number[]): number => {
   const sorted = [...values].sort((a, b) => a - b);

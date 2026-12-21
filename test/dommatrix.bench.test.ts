@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vite-plus/test";
-import CSSMatrix from "../src/index";
-import CSSMatrixBak from "./fixtures/index-3.0.x";
+import CSSMatrix from "../src/index.ts";
+import CSSMatrixBak from "./fixtures/index-3.0.x.ts";
 
 type CSSMatrixCtor = typeof CSSMatrix;
 

@@ -1,11 +1,11 @@
 import { expect, it, describe, vi, beforeEach, afterEach } from "vite-plus/test";
-import { getExampleDOM } from "./fixtures/getExampleDom";
+import { getExampleDOM } from "./fixtures/getExampleDom.ts";
 
 import pkg from "../package.json" with { type: "json" };
-import CSSMatrix from "../src/index";
+import CSSMatrix from "../src/index.ts";
 // import CSSMatrix from "../dist/dommatrix";
-import type { Matrix, Matrix3d } from "../src/types";
-import testSamples from "./fixtures/testSamples";
+import type { Matrix, Matrix3d } from "../src/types.ts";
+import testSamples from "./fixtures/testSamples.ts";
 
 const roundTo4 = (x: number) => Math.round(x * 10000) / 10000;
 

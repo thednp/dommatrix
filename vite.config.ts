@@ -1,35 +1,55 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 import pkg from "./package.json" with { type: "JSON" };
 
+const NAME = "CSSMatrix";
+
 const year = new Date().getFullYear();
-// const publishYear = 2020;
-// const years = year > publishYear ? `${publishYear}-${year}` : `${year}`;
-// const banner = `/*!
-// * @thednp/dommatrix v${pkg.version} (${pkg.homepage})
-// * Copyright ${years} © ${pkg.author}
-// * Licensed under MIT (https://github.com/thednp/dommatrix/blob/master/LICENSE)
-// */`;
-const miniBanner = `/*! @thednp/dommatrix v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
+const miniBanner = `/*! CSSMatrix $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
+
+/**
+ * Removes only Istanbul coverage directives from library source before bundling.
+ * Build-time only: tests keep using the source-level directives. Narrow by design,
+ * preserves legal/JSDoc/annotation comments such as @__PURE__ and @vite-ignore.
+ * (Copied from shorty/vite.config.ts — replaces vite-plugin-strip-comments.)
+ */
+const stripCoverageDirectives = () => ({
+  name: "strip-coverage-directives",
+  transform(code: string, id: string) {
+    if (!id.endsWith("src/index.ts") || !id.includes("/src/")) return null;
+    return {
+      code: code
+        .replace(/\/\* istanbul ignore[\s\S]*?\*\//g, "")
+        .replace(/\/\/ istanbul ignore[^\r\n]*/g, ""),
+      map: null,
+    };
+  },
+});
 
 export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  fmt: {},
+  fmt: {
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
+  },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**", "test/**"],
     options: { typeAware: true, typeCheck: true },
-    ignorePatterns: ["test/**", "docs/**", "dist/**", "scripts/**"],
   },
   test: {
+    // Vitest v4 compatibility: preserve mock call history.
+    // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+    clearMocks: false,
     globals: true,
     coverage: {
       provider: "istanbul",
       reporter: ["html", "text", "lcov"],
       enabled: true,
-      include: ["src/index.ts"],
+      include: ["src/**/*"],
     },
     browser: {
       enabled: true,
@@ -39,29 +59,54 @@ export default defineConfig({
       headless: true,
     },
   },
-  pack: {
-    entry: { dommatrix: "src/index.ts" },
-    format: {
-      es: { platform: "neutral", target: "esnext" },
-      cjs: { dts: false, platform: "node" },
-      umd: { dts: false, minify: true, platform: "browser", banner: miniBanner },
+  base: "./",
+  resolve: {
+    alias: {
+      "~": resolve(__dirname, "src"),
     },
-    globalName: "CSSMatrix",
-    sourcemap: true,
-    target: "esnext",
-    dts: true,
-    outExtensions: ({ format }) => (format === "es" ? { js: ".mjs", dts: ".d.ts" } : undefined),
-    outputOptions: (options, format) =>
-      format === "umd"
-        ? {
-            ...options,
-            entryFileNames: "[name].js",
-            chunkFileNames: "[name].js",
-            comments: false,
-          }
-        : {
-            ...options,
-            comments: { jsdoc: true, annotation: false },
-          },
   },
+  pack: [
+    {
+      // IIFE (banner only on this format)
+      format: "iife",
+      banner: miniBanner.replace("$package", "IIFE"),
+      entry: resolve(__dirname, "src/index.ts"),
+      plugins: [stripCoverageDirectives()],
+      outputOptions: {
+        codeSplitting: false,
+        entryFileNames: "index.js",
+        comments: false,
+        globals: {
+          [pkg.name]: NAME,
+        },
+      },
+      platform: "browser",
+      target: "esnext",
+      sourcemap: true,
+      minify: true,
+      globalName: NAME,
+    },
+    // ESM
+    {
+      format: "esm",
+      platform: "neutral",
+      entry: resolve(__dirname, "src/index.ts"),
+      plugins: [stripCoverageDirectives()],
+      target: "esnext",
+      sourcemap: true,
+      dts: {
+        sourcemap: true,
+        sideEffects: false,
+      },
+      outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
+      outputOptions: {
+        codeSplitting: false,
+        comments: { legal: true, annotation: true, jsdoc: true },
+        globals: {
+          [pkg.name]: NAME,
+        },
+      },
+    },
+    // No CJS build: packages are ESM-only (plus the IIFE browser bundle).
+  ],
 });
