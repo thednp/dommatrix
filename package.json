@@ -1,6 +1,6 @@
 {
   "name": "@thednp/dommatrix",
-  "version": "3.1.7",
+  "version": "3.1.8",
   "description": "TypeScript shim for DOMMatrix",
   "keywords": [
     "css",
@@ -55,13 +55,10 @@
     "clean-coverage": "rm -rf coverage .nyc_output",
     "test": "vpr pre-test && vp test",
     "test:watch": "vpr pre-test && vp test watch",
-    "format": "vp fmt src test",
-    "lint": "vpr lint:types && vpr lint:ts",
-    "lint:ts": "vp lint src",
-    "fix:ts": "vp lint src --fix",
+    "dev": "vp dev docs -- --port 5173",
     "build": "vp pack && vpr copy-docs",
-    "copy-docs": "cp dist/index.js docs/dommatrix.js && cp dist/index.js.map docs/dommatrix.js.map",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build",
+    "copy-docs": "cp dist/index.js docs/index.js && cp dist/index.js.map docs/index.js.map",
+    "prepublishOnly": "vp up --latest && vpr build && vp check --fix",
     "test-ui": "vpr pre-test && vp test --browser --ui --watch",
     "bench": "vp test --browser.headless --coverage.enabled=false test/dommatrix.bench.test.ts",
     "bench:native": "vp test --browser.headless --coverage.enabled=false test/native.bench.test.ts",
@@ -73,7 +70,8 @@
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-istanbul": "catalog:",
     "playwright": "^1.66.1",
-    "typescript": "7.1.0-beta",
-    "vite-plus": "catalog:"
+    "typescript": "7.1.2",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   }
 }

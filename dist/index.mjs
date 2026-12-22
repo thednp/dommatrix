@@ -1,5 +1,5 @@
 // package.json
-var version = "3.1.7";
+var version = "3.1.8";
 // src/index.ts
 /** The property names of a JSONMatrix, used for compatibility checks */
 const JSON_KEYS = Object.keys({
