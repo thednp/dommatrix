@@ -378,7 +378,9 @@ const fromString = (source: string): CSSMatrix => {
       // the native DOMMatrix rejects negative lengths and clamps
       // the perspective length to a minimum of 1px
       if (x < 0) throw TypeError(invalidStringError);
-      m.m34 = -1 / Math.max(x, 1);
+      const perspective = new CSSMatrix();
+      perspective.m34 = -1 / Math.max(x, 1);
+      m.multiplySelf(perspective);
       // 6/16 number values expected
     } else if (
       prop.includes("matrix") &&
