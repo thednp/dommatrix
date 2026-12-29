@@ -208,7 +208,9 @@ const fromString = (source) => {
 		];
 		if (prop === "perspective" && isNumber(x) && [y, z].every((n) => n === void 0)) {
 			if (x < 0) throw TypeError(invalidStringError);
-			m.m34 = -1 / Math.max(x, 1);
+			const perspective = new CSSMatrix();
+			perspective.m34 = -1 / Math.max(x, 1);
+			m.multiplySelf(perspective);
 		} else if (prop.includes("matrix") && [6, 16].includes(components.length) && components.every((n) => !Number.isNaN(+n))) {
 			const values = components.map((n) => Math.abs(n) < 1e-6 ? 0 : n);
 			m.multiplySelf(fromArray(values));
