@@ -41,6 +41,7 @@ export default {
   skewZero: "skew(0deg)",
   skewZeroY: "skewY(0deg)",
   perspectiveZero: "perspective(0px)",
+  perspectiveLast: "translate(150px, 200px) rotateY(25deg) perspective(400px)",
   scaleOne: "scale(1, 1)",
   scale3dOne: "scale3d(1, 1, 1)",
   rotateGrad: "rotate(100grad)",
