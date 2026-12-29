@@ -57,16 +57,16 @@ npm install @thednp/dommatrix
 # vp add @thednp/dommatrix
 ```
 
-Download the latest version and copy the `dist/dommatrix.js` file to your project assets folder, then load the file in your front-end:
+Download the latest version and copy the `dist/index.js` file to your project assets folder, then load the file in your front-end:
 
 ```html
-<script src="./assets/js/dommatrix.js"></script>
+<script src="./assets/js/index.js"></script>
 ```
 
 Alternatively you can load from CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@thednp/dommatrix/dist/dommatrix.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@thednp/dommatrix/dist/index.js"></script>
 ```
 
 ## Quick Start
@@ -182,7 +182,7 @@ For the complete JavaScript API, check the [JavaScript API](https://github.com/t
 
 | Property            | Description                         |
 | ------------------- | ----------------------------------- |
-| `CSSMatrix.version` | The library version, e.g. `"3.1.6"` |
+| `CSSMatrix.version` | The library version, e.g. `"3.1.8"` |
 
 ## CSSMatrix vs native DOMMatrix
 

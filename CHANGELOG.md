@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.8] - 2026-12-06
+
+### Changed
+
+- Build output renamed: bundles are now `dist/index.mjs` (ESM), `dist/index.js` (IIFE/UMD browser bundle) and `dist/index.d.mts` (types). The `dist/dommatrix.*` / CJS build is dropped — packages are ESM-only plus the IIFE browser bundle.
+- `package.json` `exports` now points at `./dist/index.*`; the `require` condition and the `./package.json` subpath export are removed. `main`/`module` resolve to `./dist/index.mjs`.
+- Build tooling: `vite-plus` 1.9.0 → 1.12.0, `@voidzero-dev/vite-plus-core` 8.4.4001 → 8.4.5000, `playwright` ^1.65.2 → ^1.66.1, `typescript` ^7.0.2 → 7.1.2, `@types/node` ^26.6.11 → ^26.6.12. `vite.config.ts` now inlines the tsdown/Vitest pack/test config (no standalone `tsdown.config.ts` / `vitest.config.ts`), adds a `stripCoverageDirectives` Vite+ plugin, and drops the CJS format.
+- CI/release workflows: `actions/checkout@v4` → `v7`, `vp exec playwright install` → `vpx playwright install --with-deps chromium`, `vp lint`/`vpr build`/`vpr test` steps replaced with `vp check` and `vp pack`/`vp test`; `publish.yml` drops `--ignore-scripts` (release is built from committed sources via `prepublishOnly`).
+- `tsconfig.json`: added `declaration`, `declarationMap`, `skipLibCheck`, `allowImportingTsExtensions`, `paths` for `~/*`.
+- `docs/`: Bootstrap 5.2.3 → 5.3.5, script loads `./index.js` instead of `./dommatrix.js`.
+
+[3.1.8]: https://github.com/thednp/dommatrix/releases/tag/3.1.8
+
 ## [3.1.7] - 2026-12-06
 
 ### Changed

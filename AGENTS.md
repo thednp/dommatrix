@@ -88,8 +88,8 @@ Keep the `paths` filters of all three workflows in sync when adding a file that 
 
 1. Bump `version` in `package.json`
 2. Add an entry to `CHANGELOG.md` (Keep a Changelog style, date-stamped)
-3. Run `vpr build && vpr lint && vpr test`
-4. Commit, then tag with the **bare version number** (no `v` prefix — existing tags are `1.0.0` ... `3.1.2`)
+3. Run `vp check && vpr build && vpr test`
+4. Commit, then tag with the **bare version number** (no `v` prefix — existing tags are `1.0.0` ... `3.1.3`)
 
 The GitHub Actions `publish.yml` workflow publishes to npm on GitHub Release.
 
@@ -103,15 +103,15 @@ Run this before every release, including after dependency-only changes:
 - **Wiki, README, AGENTS.md, llms.txt up to date.** Confirm each doc's version examples (`CSSMatrix.version`) and install steps match `package.json` and the implementation.
 - **`package.json` has a proper version bump and up-to-date dependencies.** `version` in `package.json` matches `llms.txt` "Current version" and the latest CHANGELOG entry; no dependency listed in `package.json` that is built into Vite+ (e.g. `vitest` is bundled by `vite-plus` and should not be a separate dev dependency); `pnpm-lock.yaml` is in sync with `pnpm-workspace.yaml`.
 - **All tests pass with 100% coverage.** `vpr test` exits 0 and the istanbul report shows 100% statements / branches / functions / lines.
-- **GitHub workflows are up to date and 100% functional.** `actionlint` reports no issues; both `ci.yml` and `publish.yml` run `vp exec playwright install` **only if** `playwright` is present in `package.json` dependencies; the `voidzero-dev/setup-vp` action is pinned to an exact release (never the frozen `v1` tag); `paths` filters cover the toolchain files (`pnpm-lock.yaml`, `pnpm-workspace.yaml`, `vite.config.ts`, `vitest.config.ts`).
+- **GitHub workflows are up to date and 100% functional.** `actionlint` reports no issues; both `ci.yml` and `publish.yml` run `vpx playwright install --with-deps chromium` **only if** `playwright` is present in `package.json` dependencies; the `voidzero-dev/setup-vp` action is pinned to an exact release (never the frozen `v1` tag); `paths` filters cover the toolchain files (`pnpm-lock.yaml`, `pnpm-workspace.yaml`, `vite.config.ts`, `vitest.config.ts`).
 - **No Deno tooling remains.** `deno.json`, `deno.lock`, `scripts/update-deno.js` are gone; no references to `deno fmt`, `deno lint`, `deno publish`, `deno task`, or `deno/check` in `*.md`, `*.json`, `*.yml`, `*.ts`, or `*.js` (outside `CHANGELOG.md` history).
 - **Installation guide in every `*.md` doc.** README, AGENTS.md, and llms.txt list install commands in this exact order: **npm → pnpm → bun → vp (Vite+)** (e.g. `npm install @thednp/dommatrix`, `# pnpm add @thednp/dommatrix`, `# bun add @thednp/dommatrix`, `# vp add @thednp/dommatrix`).
 
 ## Gotchas
 
-- The build config is the `pack` block of `vite.config.ts` (moved from the standalone `tsdown.config.ts` in 3.1.5). It relies on: object-form `entry` for the chunk name (`dommatrix`), an `outputOptions` override for UMD (it must spread defaults, otherwise `sourcemap` is silently dropped), and `outExtensions` for the `.mjs` / `.d.ts` filenames. `package.json` declares `"type": "module"`; `require()` still works because the `exports` map points at the explicit `.cjs` / `.mjs` files
+- The build config is the `pack` block of `vite.config.ts`. It relies on: object-form `entry` for the chunk name (`index`), an `outputOptions` override for UMD/IIFE (it must spread defaults, otherwise `sourcemap` is silently dropped), and `outExtensions` for the `.mjs` / `.d.mts` filenames. `package.json` declares `"type": "module"`; `require()` no longer works — the `exports` map only has `import` / `default` conditions pointing at `./dist/index.mjs`, and there is no CJS build.
 - The tsdown/Vitest configs live in `vite.config.ts` (`pack` / `test` blocks); there are no separate `tsdown.config.ts` / `vitest.config.ts` files
-- The ESM output is named via the explicit `outExtensions` override (`js: ".mjs"`) — Vite+ 1.9 defaults the `es` format to `.js`, which would overwrite the UMD `dist/dommatrix.js`
+- The ESM output is named via the explicit `outExtensions` override (`js: ".mjs"`, `dts: ".d.mts"`) — Vite+ 1.12 defaults the ESM format to `.js`, which would overwrite the IIFE `dist/index.js`
 - Vitest runs only in browser mode; any Node-only concern (globals, `require()`, `process`) needs the stubbed-global test pattern
 - **Browser `console.table` is NOT forwarded to the terminal** — both bench suites accumulate rows on `globalThis` (`__CSSMATRIX_BENCH__`, `__CSSMATRIX_NATIVE_BENCH__`, inspectable in `vpr test-ui` devtools) and print a pad-aligned `console.log` table in `afterAll`. `console.log` in `afterAll` _does_ forward (but only with the verbose reporter — see next bullet).
 - **The `BENCHMARK.md` tables are generated** by `vpr bench:docs` (`scripts/update-benchmark.js`) from `test/fixtures/bench-results.json` — do not hand-edit the blocks between the `<!-- b1 -->`/`<!-- /b1 -->` and `<!-- b2 -->`/`<!-- /b2 -->` markers (the tables and their interpretation only), nor the `<!-- b-updated -->`/`<!-- /b-updated -->` date stamp; the intro and the closing conclusion are otherwise static. The script also regenerates the short README `## Benchmarks` summary — a "X–Yx faster" report with a last-updated line, linking to `BENCHMARK.md` — by writing between the `<!-- b-summary -->`/`<!-- /b-summary -->` markers of the section bounded by the `## Benchmarks` and `## Demo` headings (the script fails if that boundary is not found). It spawns vitest with `--reporter=verbose` (the default reporter does not forward browser `console.log`), parses the two `afterAll` tables from stdout, runs each suite twice and reports medians. Grouping thresholds: vs-3.0.x buckets at 6x / 2x / 1.12x (ratio >= 6 “Large”, >= 2 “Moderate”, >= 1.12 “Mild”, else “At parity”); native is split three-way at ±5% (the measured noise floor).
